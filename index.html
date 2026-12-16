@@ -10,7 +10,7 @@
 #shopSummary{color:#62785d;font-weight:700;font-size:11px;padding:5px 0}#shopMessage{min-height:15px;font-size:11px;padding:0}#shopNote{font-size:10px;padding:4px 0 8px;color:#788475}
 #shopGrid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.shopItem{position:relative;gap:3px;padding:8px;background:#fffdf6;box-shadow:0 2px 5px #5264470b;border-radius:12px}.shopItem.equipped{background:#f5f9ec;border-color:#85a373}.shopItem .itemIcon{height:58px;background:#eef1e4;border-radius:8px;overflow:hidden;display:flex;justify-content:center;align-items:center}.shopItem .itemIcon canvas{width:100%;height:58px;object-fit:contain;touch-action:pan-y}.shopItem b{font-size:12px;line-height:1.25}.shopItem span{font-size:10px}.shopItem strong{font-size:12px}.shopItem button{font-size:11px;min-height:33px;padding:5px 4px;border-radius:9px}.shopItem.equipped button{background:#e2ebd2}.shopItem .wearTag{position:absolute;top:13px;right:12px;background:#557a48;color:#fff;padding:3px 6px;border-radius:8px;font-size:9px}
 @media(orientation:landscape) and (max-height:550px){#shopBody{display:grid;grid-template-columns:minmax(130px,180px) 1fr;align-items:start;gap:10px}#shopGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#shopPreview{height:105px}}
-</style><div id="game"><header><div><small>LITTLE REX · V1.4</small><h1>꼬마 티라노 : 도시 대소동</h1></div><div style="text-align:right"><small>파괴 점수</small><div id="score">000000</div><div id="wallet">🪙 0 P</div><div id="stars">☆☆☆☆☆</div></div></header><div id="stage"><canvas id="world"></canvas><div id="notice">도시를 자유롭게 탐험하세요!</div><div id="camtools"><button id="camera">📷 입체 시점</button><button id="zoom">🔍 거리 변경</button><button id="restart">↻ 재시작</button></div><canvas id="map" width="100" height="100"></canvas><div id="bossHud"><div id="bossName">BOSS · 닥터 그랜턴</div><div id="bossTrack"><div id="bossFill"></div></div><div id="bossPhase"></div></div><div id="bossAlert" role="status"></div><div id="overlay"><img id="hero"><small>SPRITE SANDBOX</small><h2 id="overTitle">꼬마 티라노의 대소동!</h2><p id="overText">귀여운 외모, 엄청난 파괴력.<br>자동차를 밟고 건물을 부수며 포획팀을 따돌려요.</p><div id="rewardInfo"></div><div id="menuButtons"><button type="button" id="start">도시로 출발</button><button type="button" id="shopOpen">🛍 꾸미기 상점</button></div><div id="onlineMenu"><button id="accountOpen" type="button">👤 로그인</button><button id="rankOpen" type="button">🏆 랭킹</button><button id="adminOpen" type="button" hidden>⚙ ADMIN</button><button id="retryReward" type="button" hidden>보상 재전송</button></div><div id="accountStatus"></div><div id="bootstatus" style="font-size:11px;margin-top:9px;max-width:300px;color:#586e52">게임 엔진을 준비 중입니다. 계속 이 문구가 보이면 파일 미리보기가 아닌 웹 브라우저에서 열어 주세요.</div></div></div><div id="status">마취 수치 <div id="bar"><div id="fill"></div></div><span id="percent">0%</span></div><div id="controls"><div id="joy"><div id="stick"></div></div><div id="actions"><button id="bite">🦷 물기 / 공격</button><button id="roar">📣 포효</button><button id="dash">⚡ 돌진</button></div></div><div id="hint">PC: WASD / SPACE 공격 / R 포효 / SHIFT 돌진 / C 시점 · 화면 드래그 회전</div><section id="shop"><div id="shopHeader"><div><small>REX STYLE SHOP · V1.4</small><b>티라노 꾸미기</b></div><strong id="shopWallet">0 P</strong><button id="shopClose" type="button">닫기</button></div><div id="shopBody"><div><canvas id="shopPreview" width="260" height="150"></canvas><div id="shopSummary"></div><div id="shopMessage" role="status"></div><div id="shopNote">게임 종료 시 포인트 지급. 구매한 아이템은 무료로 다시 착용할 수 있어요. 얼굴·머리·의상 각 1개 착용 가능. 이 브라우저에 저장됩니다.</div></div><div id="shopGrid"></div></div></section><section id="onlinePanel"><div id="onlineHead"><b id="onlineTitle">온라인 계정</b><button id="onlineClose" type="button">닫기</button></div><div id="onlineBody"><div id="onlineContent"></div><div id="onlineMsg" role="status"></div></div></section></div>
+</style><div id="game"><header><div><small>LITTLE REX · V1.4.1</small><h1>꼬마 티라노 : 도시 대소동</h1></div><div style="text-align:right"><small>파괴 점수</small><div id="score">000000</div><div id="wallet">🪙 0 P</div><div id="stars">☆☆☆☆☆</div></div></header><div id="stage"><canvas id="world"></canvas><div id="notice">도시를 자유롭게 탐험하세요!</div><div id="camtools"><button id="camera">📷 입체 시점</button><button id="zoom">🔍 거리 변경</button><button id="restart">↻ 재시작</button></div><canvas id="map" width="100" height="100"></canvas><div id="bossHud"><div id="bossName">BOSS · 닥터 그랜턴</div><div id="bossTrack"><div id="bossFill"></div></div><div id="bossPhase"></div></div><div id="bossAlert" role="status"></div><div id="overlay"><img id="hero"><small>SPRITE SANDBOX</small><h2 id="overTitle">꼬마 티라노의 대소동!</h2><p id="overText">귀여운 외모, 엄청난 파괴력.<br>자동차를 밟고 건물을 부수며 포획팀을 따돌려요.</p><div id="rewardInfo"></div><div id="menuButtons"><button type="button" id="start">도시로 출발</button><button type="button" id="shopOpen">🛍 꾸미기 상점</button></div><div id="onlineMenu"><button id="accountOpen" type="button">👤 로그인</button><button id="rankOpen" type="button">🏆 랭킹</button><button id="adminOpen" type="button" hidden>⚙ ADMIN</button><button id="retryReward" type="button" hidden>보상 재전송</button></div><div id="accountStatus"></div><div id="bootstatus" style="font-size:11px;margin-top:9px;max-width:300px;color:#586e52">게임 엔진을 준비 중입니다. 계속 이 문구가 보이면 파일 미리보기가 아닌 웹 브라우저에서 열어 주세요.</div></div></div><div id="status">마취 수치 <div id="bar"><div id="fill"></div></div><span id="percent">0%</span></div><div id="controls"><div id="joy"><div id="stick"></div></div><div id="actions"><button id="bite">🦷 물기 / 공격</button><button id="roar">📣 포효</button><button id="dash">⚡ 돌진</button></div></div><div id="hint">PC: WASD / SPACE 공격 / R 포효 / SHIFT 돌진 / C 시점 · 화면 드래그 회전</div><section id="shop"><div id="shopHeader"><div><small>REX STYLE SHOP · V1.4.1</small><b>티라노 꾸미기</b></div><strong id="shopWallet">0 P</strong><button id="shopClose" type="button">닫기</button></div><div id="shopBody"><div><canvas id="shopPreview" width="260" height="150"></canvas><div id="shopSummary"></div><div id="shopMessage" role="status"></div><div id="shopNote">게임 종료 시 포인트 지급. 구매한 아이템은 무료로 다시 착용할 수 있어요. 얼굴·머리·의상 각 1개 착용 가능. 이 브라우저에 저장됩니다.</div></div><div id="shopGrid"></div></div></section><section id="onlinePanel"><div id="onlineHead"><b id="onlineTitle">온라인 계정</b><button id="onlineClose" type="button">닫기</button></div><div id="onlineBody"><div id="onlineContent"></div><div id="onlineMsg" role="status"></div></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 window.addEventListener('error',function(e){var n=document.getElementById('bootstatus');if(n){n.textContent='실행 오류: '+(e.message||'브라우저를 업데이트해 주세요.');n.style.display='block';}});
 </script><script>
@@ -41,7 +41,7 @@ function shopAction(id){if(onlineUser){onlineShop(id);return}let item=catalog.fi
 function drawShop(){walletHud();$('shopGrid').innerHTML=catalog.map(i=>{let own=profile.owned.includes(i.id),eq=profile.equipped[i.slot]===i.id;return '<article class="shopItem'+(eq?' equipped':'')+'"><div class="itemIcon"><canvas width="144" height="86" data-preview="'+i.id+'"></canvas></div>'+(eq?'<span class="wearTag">착용 중</span>':'')+'<b>'+i.name+'</b><span>'+(i.slot==='face'?'얼굴':i.slot==='head'?'머리':'의상')+'</span><strong>'+(own?'구매 완료':i.price+' P')+'</strong><button type="button" data-item="'+i.id+'" '+(!own&&profile.points<i.price?'disabled':'')+'>'+(eq?'착용 해제':own?'착용':'구매 / 착용')+'</button></article>'}).join('');$('shopSummary').textContent='보유 '+profile.owned.length+'/'+catalog.length+' · 최고 '+profile.best.toLocaleString()+'점';drawPreview();drawItemPreviews()}
 function showShop(){if(active||onlineBusy||onlinePanel)return;$('game').classList.add('panelOpen');shopOpen=true;keys={};joy={x:0,y:0};$('shop').style.display='flex';$('shopMessage').textContent=saveOK?'':'브라우저 저장을 사용할 수 없어요.';drawShop()}
 function hideShop(){if(onlineBusy)return;shopOpen=false;$('game').classList.remove('panelOpen');$('shop').style.display='none';walletHud()}
-function drawPreview(){let cv=$('shopPreview'),c=cv.getContext('2d'),im=images[0];c.clearRect(0,0,cv.width,cv.height);if(!im.complete||!im.naturalWidth)return;let h=116,w=h*im.naturalWidth/im.naturalHeight;c.save();c.translate(cv.width/2-w/2,24);c.scale(w,h);drawDressed(c,0);c.restore()}
+function drawPreview(){let cv=$('shopPreview'),c=cv.getContext('2d'),im=images[0];c.clearRect(0,0,cv.width,cv.height);if(!im.complete||!im.naturalWidth)return;let h=113,w=h*im.naturalWidth/im.naturalHeight;c.save();c.translate(cv.width/2-w/2,29);c.scale(w,h);drawDressed(c,0);c.restore()}
 function drawItemPreviews(){let im=images[0];if(!im.complete||!im.naturalWidth)return;for(let cv of $('shopGrid').querySelectorAll('canvas[data-preview]')){let i=catalog.find(x=>x.id===cv.dataset.preview);if(!i)continue;let c=cv.getContext('2d'),h=i.slot==='body'?83:125,w=h*im.naturalWidth/im.naturalHeight,e={face:null,head:null,body:null};e[i.slot]=i.id;c.clearRect(0,0,cv.width,cv.height);c.save();c.translate(cv.width/2-w*.43,i.slot==='body'?2:12);c.scale(w,h);drawDressed(c,0,e);c.restore()}}
 // Fitted clothing: reference silhouette and foreground-limb masks for every pose.
 // Coordinates are measured in each original sprite's reference pixel space.
@@ -55,6 +55,17 @@ const fitFrames=[
 [260,235,80,132,141,111,195,'M80 131 Q116 132 141 110 Q164 108 181 132 Q187 151 173 170 Q149 197 120 203 Q93 201 85 178 Q78 154 80 131 Z','M120 126 Q134 119 140 130 Q145 143 134 153 Q124 163 116 155 L108 162 Q102 162 102 156 Q95 158 94 152 Q90 146 101 141 Q109 138 114 136 Z','M156 145 Q187 129 203 153 Q222 180 207 209 L171 215 Q150 202 149 179 Z'],
 [260,250,80,132,143,111,197,'M80 131 Q114 133 143 110 Q166 112 183 132 Q188 155 170 173 Q147 201 118 205 Q92 198 85 178 Q78 154 80 131 Z','M124 130 Q138 121 144 134 Q150 147 138 157 Q129 166 120 158 L112 168 Q106 168 105 161 Q99 164 98 157 Q94 152 103 146 Q115 142 119 141 Z','M153 148 Q179 134 194 155 Q204 174 186 194 L146 229 L119 211 Q131 182 153 148 Z']
 ];
+// Pose-specific landmarks in the same reference coordinates as fitFrames.
+const accessoryFit=[
+[103,43,62,43,90,12,123,146,89,163,49,140,34,147],
+[103,45,61,43,88,12,121,146,87,163,48,143,33,150],
+[103,43,62,43,89,12,124,146,92,164,55,149,38,151],
+[101,43,60,43,89,12,128,147,96,165,59,151,40,153],
+[103,49,65,36,88,13,117,147,80,164,39,148,23,154],
+[99,57,57,58,89,14,158,130,129,147,102,142,78,149],
+[102,44,61,43,90,12,140,132,109,148,88,141,57,150],
+[101,45,60,43,90,12,145,136,113,155,88,145,58,152]
+];
 const dressedCache=new Map(),fabricCache=new Map();
 function canvasOf(w,h){let cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
 function fabricFor(idx,kind){let key=idx+'|'+kind;if(fabricCache.has(key))return fabricCache.get(key);let im=images[idx],cv=canvasOf(im.naturalWidth,im.naturalHeight),c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0);let d=c.getImageData(0,0,cv.width,cv.height),p=d.data,base=kind==='tee'?[100,150,177]:[61,68,78],w=cv.width,h=cv.height,lum=new Float32Array(w*h);
@@ -67,12 +78,91 @@ const paint=(d,fill,stroke,width=1)=>{let q=new Path2D(d);if(fill){c.fillStyle=f
 const gradient=(x,y,X,Y,stops)=>{let g=c.createLinearGradient(x,y,X,Y);stops.forEach(([t,v])=>g.addColorStop(t,v));return g};
 const original=()=>c.drawImage(im,0,0,w,h);
 const restorePart=d=>{c.save();c.clip(new Path2D(d));original();c.restore()};
+let [gx,gy,fx,fy,cx,cy,ax,ay,hx,hy,farX,farY,farHX,farHY]=accessoryFit[idx]||accessoryFit[0];
+const ellipse=(x,y,rx,ry,col,stroke,line=1)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,P*2);c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=line;c.stroke()}};
+function crownPart(back){
+c.save();c.translate(cx,cy);
+let gold=gradient(-35,-25,35,20,[[0,'#a77b3b'],[.20,'#f0d38c'],[.42,'#f8e4a8'],[.66,'#d4a454'],[.87,'#aa793c'],[1,'#d9b474']]);
+if(back){
+paint('M -35 1 Q -38 -13 -34 -22 L -22 -13 L -15 -29 L -4 -17 L 5 -33 L 17 -18 L 26 -27 L 34 -12 L 38 1 Q 0 17 -35 1 Z',gradient(-25,-25,35,10,[[0,'#ca9d56'],[.55,'#936134'],[1,'#d4ad6b']]),'#97703e',1.2);
+ellipse(1,-1,35,10,'#926539','#a17a42',1);
+paint('M -31 -4 Q 0 -20 32 -4',null,'#f1d39a',1.5);
+}else{
+ellipse(1,13,34,6,'#64513938');
+paint('M -35 -2 Q -24 7 -14 3 L -19 -13 L -4 -1 L 5 -24 L 16 0 L 31 -12 L 29 5 L 37 -1 L 34 14 Q 4 28 -32 15 Z',gold,'#98713d',1.15);
+paint('M -35 -2 Q -40 5 -32 15 Q -22 20 -13 21 L -16 8 Q -27 6 -35 -2 Z',gradient(-38,0,-10,17,[[0,'#a4773e'],[1,'#d8ac61']]),'#a57c46',.7);
+paint('M -32 10 Q 0 24 35 10 L 34 15 Q 0 29 -32 15 Z',gradient(-32,10,34,20,[[0,'#b88944'],[.45,'#f3d58f'],[1,'#a4773c']]),'#ac8043',.7);
+paint('M -30 11 Q 0 23 33 11',null,'#fff0bf',1.3);
+for(let [x,y,rr,col] of [[5,7,5.6,'#ae605c'],[-14,9,3.5,'#719d8d'],[24,7,3.6,'#6d8da4']]){
+ellipse(x,y,rr+1.6,rr+1.5,'#b88a49','#f4d89c',.8);ellipse(x,y,rr,rr,col,'#8d6a48',.6);ellipse(x-rr*.27,y-rr*.3,rr*.34,rr*.3,'#f8e1ceaa')}
+for(let [x,y] of [[-19,-13],[5,-24],[31,-12]]){ellipse(x,y,2.7,2.7,'#dcb66c','#a27a41',.7);ellipse(x-.7,y-.8,1,1,'#fff0c0')}
+}c.restore()}
+function glasses(){
+let gold=e.face==='gold',rim=gold?'#a6824d':'#3b4141',edge=gold?'#f2dca1':'#929e96';
+let lens=gradient(0,-13,5,13,gold?[[0,'#a99579'],[.36,'#736353'],[1,'#3e3734']]:[[0,'#71848a'],[.4,'#46565f'],[1,'#29353b']]);
+c.save();
+// Short far temple is visible in perspective. The bridge rests on the snout.
+paint(`M ${fx-9} ${fy-3} L ${fx-15} ${fy-6}`,null,rim,2);
+paint(`M ${fx+9} ${fy-3} Q ${(fx+gx)/2} ${Math.min(fy,gy)-10} ${gx-15} ${gy-4}`,null,rim,2.7);
+paint(`M ${fx+10} ${fy-4} Q ${(fx+gx)/2} ${Math.min(fy,gy)-11} ${gx-15} ${gy-5}`,null,edge,.8);
+paint(`M ${gx+14} ${gy-5} Q ${gx+23} ${gy-8} ${gx+34} ${gy-9} Q ${gx+37} ${gy-9} ${gx+37} ${gy-5}`,null,rim,3.2);
+paint(`M ${gx+15} ${gy-6} Q ${gx+25} ${gy-9} ${gx+34} ${gy-9}`,null,edge,.85);
+function lensAt(x,y,sx,sy){
+c.save();c.translate(x,y);c.scale(sx,sy);
+ellipse(0,3,14.9,11,'#52463b24');
+paint('M -15 -8 Q -7 -12 1 -11 Q 11 -12 15 -8 L 13 3 Q 11 11 1 11 Q -11 11 -13 3 Z',lens,rim,2.1);
+paint('M -12 -7 Q -5 -10 6 -9 L -4 -2 Q -9 0 -11 -1 Z',gold?'#e4cca27a':'#c4d5d080',null);
+paint('M -12 -8 Q 0 -12 13 -8',null,edge,.85);
+c.restore()}
+lensAt(fx,fy,.68,.79);lensAt(gx,gy,1,1);
+ellipse(gx+14,gy-5,1.7,1.4,edge);
+c.restore()}
+function sleeve(x,y,handX,handY,size,front){
+let dx=handX-x,dy=handY-y,len=Math.hypot(dx,dy)||1;c.save();c.translate(x,y);c.rotate(Math.atan2(dy,dx));c.scale(size,size);
+let cloth=gradient(0,-13,17,12,[[0,'#9da3a6'],[.28,'#697681'],[.72,'#46515b'],[1,'#303c46']]);
+paint('M -7 -10 Q 2 -15 10 -12 L 20 -8 Q 23 -1 19 7 Q 8 13 -4 10 Q -10 5 -7 -10 Z',cloth,'#4c5860',.9);
+paint('M 1 -9 Q 9 -10 14 -6',null,'#b9b8ad',1.15);
+paint('M 16 -8 Q 21 0 16 8 L 20 7 Q 25 0 20 -8 Z','#e9e2d0','#a1a097',.6);
+if(front){paint('M 13 -7 Q 18 0 13 6',null,'#303f4b',.8);ellipse(12,5,1.3,1.3,'#c8b692')}
+c.restore()}
+function tailoredJacket(){
+let sw=bx-nx,sh=hem-ny;
+sleeve(farX,farY,farHX,farHY,.78,false);
+c.save();c.translate(nx,ny);c.scale(sw,sh);
+let wool=gradient(-.10,.05,1.22,.74,[[0,'#7d8790'],[.25,'#77838e'],[.57,'#56636f'],[.82,'#424e59'],[1,'#303e49']]);
+// Full wrap, including shoulder/back and curved waist. Open front reveals real shirt.
+let cut='M .03 -.035 Q .36 .085 .94 -.13 Q 1.19 -.095 1.27 .15 Q 1.35 .43 1.16 .65 Q 1.06 .76 .91 .94 Q .54 1.15 .14 .98 Q -.18 .85 -.14 .48 Q -.13 .20 .03 -.035 Z';
+paint(cut,wool,'#53616a',.012);
+c.save();c.clip(new Path2D(cut));c.globalAlpha=.24;c.drawImage(fabricFor(idx,'tux'),-nx/sw,-ny/sh,w/sw,h/sh);c.restore();
+let white=gradient(-.02,0,.64,.92,[[0,'#fff6e4'],[.52,'#ebe5d8'],[1,'#c7c6bd']]);
+paint('M .07 -.02 Q .25 .055 .49 .005 L .58 .07 Q .50 .32 .44 .54 L .40 .84 Q .29 .99 .09 .96 Q -.04 .59 .07 -.02 Z',white,'#a9a99d',.009);
+paint('M .08 -.02 L .21 .05 L .15 .18 L .37 .55 L .13 .33 L .04 .22 L -.02 .15 Z',gradient(0,0,.30,.5,[[0,'#939b9e'],[.55,'#6b7884'],[1,'#46535f']]),'#485660',.011);
+paint('M .88 -.105 L .55 .015 L .63 .19 L .37 .55 L .82 .33 L .74 .24 L .99 .115 Z',gradient(.55,0,.93,.4,[[0,'#a9aaa3'],[.32,'#7d8790'],[1,'#4a5864']]),'#4b5962',.011);
+paint('M .21 .025 L .27 .11 L .37 .045 M .49 .015 L .42 .115 L .34 .048',null,'#bbb8ad',.014);
+paint('M .32 .16 Q .38 .37 .33 .78',null,'#d0cfc3',.009);
+paint('M .15 .10 Q .11 .075 .12 .14 L .14 .225 L .29 .18 L .44 .235 Q .48 .17 .45 .095 L .29 .14 Z',gradient(.12,.10,.45,.23,[[0,'#c77c67'],[1,'#813f3c']]),'#834e45',.009);
+ellipse(.29,.166,.035,.043,'#a75e51','#834e45',.007);
+paint('M .48 .54 Q .46 .72 .42 .97',null,'#344450',.016);
+paint('M .55 .59 Q .75 .61 .94 .54',null,'#89949a',.012);
+paint('M .62 .65 Q .78 .68 .93 .61',null,'#364653',.010);
+paint('M .77 .24 Q .88 .26 .96 .23 L .92 .32 Q .83 .35 .77 .31 Z','#c1beb0','#55636c',.009);
+paint('M .70 .34 Q .89 .39 .99 .29',null,'#394a55',.012);
+paint('M -.06 .79 Q .12 1.00 .42 .99 Q .68 1.00 .93 .91',null,'#a0a5a3',.013);
+paint('M -.04 .84 Q .18 1.06 .40 1.02 Q .69 1.05 .92 .96',null,'#354551',.013);
+for(let y of [.60,.76,.90]){ellipse(.48,y,.021,.018,'#bba991','#53616a',.006);ellipse(.474,y-.006,.007,.006,'#eee3c4')}
+c.restore();
+// The near thigh and green hands occlude the cloth; the shoulder and cuff remain dressed.
+restorePart(leg);restorePart(arm);
+sleeve(ax,ay,hx,hy,1,true);
+}
 if(e.body==='cape'){// Back layer: the original body and tail occlude the cape.
 let X=Math.min(w+12,bx+82),Y=hem+6;
 paint(`M${bx-9} ${by+9} Q${bx+35} ${by+6} ${X} ${by+42} Q${X-12} ${Y-12} ${X+7} ${Y+12} Q${bx+37} ${Y+2} ${bx+12} ${Y+13} Q${bx-2} ${by+51} ${bx-9} ${by+9} Z`,gradient(bx,by,X,Y,[[0,'#edab8c'],[.35,'#b65c50'],[1,'#783d3d']]),'#85493d',1.2);
 paint(`M${bx+15} ${by+21} Q${bx+43} ${by+58} ${X-4} ${Y+3}`,null,'#e5a080',2)}
+if(e.head==='crown')crownPart(true);
 original();
-if(e.body==='tee'||e.body==='tux'){
+if(e.body==='tux')tailoredJacket();
+if(e.body==='tee'){
 let tux=e.body==='tux',mask=new Path2D(shirt),sw=bx-nx,sh=hem-ny;
 c.save();c.clip(mask);c.drawImage(fabricFor(idx,e.body),0,0,w,h);
 c.fillStyle=gradient(nx,ny,nx,ny+24,[[0,'#192c3149'],[1,'#192c3100']]);c.fillRect(nx-20,ny-4,w,34);
@@ -103,7 +193,8 @@ paint('M .015 .035 Q .42 .14 .93 -.075',null,'#efb19a',.022);
 if(scarf){paint('M .92 .04 Q 1.12 .09 1.24 .37 L 1.1 .51 L .99 .43 Q .99 .21 .85 .13 Z',red,'#99564a',.012);paint('M 1.02 .19 Q 1.08 .31 1.12 .39',null,'#e3a28b',.014);c.beginPath();c.ellipse(.93,.08,.10,.075,-.2,0,P*2);c.fillStyle='#cd8a72';c.fill();c.strokeStyle='#99564a';c.lineWidth=.012;c.stroke()}else{c.beginPath();c.arc(.22,.12,.06,0,P*2);c.fillStyle='#e2bd6c';c.fill();c.strokeStyle='#937447';c.lineWidth=.012;c.stroke()}
 c.restore();restorePart(arm)
 }
-c.save();c.scale(w,h);drawWear(c,idx,{face:e.face,head:e.head,body:null});c.restore();
+if(e.face)glasses();
+if(e.head==='crown')crownPart(false);else if(e.head==='cap'){c.save();c.scale(w,h);drawWear(c,idx,{face:null,head:'cap',body:null});c.restore();}
 let result={cv,pad,W,H};dressedCache.set(key,result);if(dressedCache.size>48)dressedCache.delete(dressedCache.keys().next().value);return result}
 function drawDressed(c,idx,e=profile.equipped){let im=images[idx];if(!e.face&&!e.head&&!e.body){c.drawImage(im,0,0,1,1);return}let a=fittedSprite(idx,e);c.drawImage(a.cv,-a.pad/a.W,-a.pad/a.H,a.cv.width/a.W,a.cv.height/a.H)}
 function drawWear(c,idx,e=profile.equipped){
