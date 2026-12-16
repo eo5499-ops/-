@@ -10,7 +10,7 @@
 #shopSummary{color:#62785d;font-weight:700;font-size:11px;padding:5px 0}#shopMessage{min-height:15px;font-size:11px;padding:0}#shopNote{font-size:10px;padding:4px 0 8px;color:#788475}
 #shopGrid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.shopItem{position:relative;gap:3px;padding:8px;background:#fffdf6;box-shadow:0 2px 5px #5264470b;border-radius:12px}.shopItem.equipped{background:#f5f9ec;border-color:#85a373}.shopItem .itemIcon{height:58px;background:#eef1e4;border-radius:8px;overflow:hidden;display:flex;justify-content:center;align-items:center}.shopItem .itemIcon canvas{width:100%;height:58px;object-fit:contain;touch-action:pan-y}.shopItem b{font-size:12px;line-height:1.25}.shopItem span{font-size:10px}.shopItem strong{font-size:12px}.shopItem button{font-size:11px;min-height:33px;padding:5px 4px;border-radius:9px}.shopItem.equipped button{background:#e2ebd2}.shopItem .wearTag{position:absolute;top:13px;right:12px;background:#557a48;color:#fff;padding:3px 6px;border-radius:8px;font-size:9px}
 @media(orientation:landscape) and (max-height:550px){#shopBody{display:grid;grid-template-columns:minmax(130px,180px) 1fr;align-items:start;gap:10px}#shopGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#shopPreview{height:105px}}
-</style><div id="game"><header><div><small>LITTLE REX · V1.4.1</small><h1>꼬마 티라노 : 도시 대소동</h1></div><div style="text-align:right"><small>파괴 점수</small><div id="score">000000</div><div id="wallet">🪙 0 P</div><div id="stars">☆☆☆☆☆</div></div></header><div id="stage"><canvas id="world"></canvas><div id="notice">도시를 자유롭게 탐험하세요!</div><div id="camtools"><button id="camera">📷 입체 시점</button><button id="zoom">🔍 거리 변경</button><button id="restart">↻ 재시작</button></div><canvas id="map" width="100" height="100"></canvas><div id="bossHud"><div id="bossName">BOSS · 닥터 그랜턴</div><div id="bossTrack"><div id="bossFill"></div></div><div id="bossPhase"></div></div><div id="bossAlert" role="status"></div><div id="overlay"><img id="hero"><small>SPRITE SANDBOX</small><h2 id="overTitle">꼬마 티라노의 대소동!</h2><p id="overText">귀여운 외모, 엄청난 파괴력.<br>자동차를 밟고 건물을 부수며 포획팀을 따돌려요.</p><div id="rewardInfo"></div><div id="menuButtons"><button type="button" id="start">도시로 출발</button><button type="button" id="shopOpen">🛍 꾸미기 상점</button></div><div id="onlineMenu"><button id="accountOpen" type="button">👤 로그인</button><button id="rankOpen" type="button">🏆 랭킹</button><button id="adminOpen" type="button" hidden>⚙ ADMIN</button><button id="retryReward" type="button" hidden>보상 재전송</button></div><div id="accountStatus"></div><div id="bootstatus" style="font-size:11px;margin-top:9px;max-width:300px;color:#586e52">게임 엔진을 준비 중입니다. 계속 이 문구가 보이면 파일 미리보기가 아닌 웹 브라우저에서 열어 주세요.</div></div></div><div id="status">마취 수치 <div id="bar"><div id="fill"></div></div><span id="percent">0%</span></div><div id="controls"><div id="joy"><div id="stick"></div></div><div id="actions"><button id="bite">🦷 물기 / 공격</button><button id="roar">📣 포효</button><button id="dash">⚡ 돌진</button></div></div><div id="hint">PC: WASD / SPACE 공격 / R 포효 / SHIFT 돌진 / C 시점 · 화면 드래그 회전</div><section id="shop"><div id="shopHeader"><div><small>REX STYLE SHOP · V1.4.1</small><b>티라노 꾸미기</b></div><strong id="shopWallet">0 P</strong><button id="shopClose" type="button">닫기</button></div><div id="shopBody"><div><canvas id="shopPreview" width="260" height="150"></canvas><div id="shopSummary"></div><div id="shopMessage" role="status"></div><div id="shopNote">게임 종료 시 포인트 지급. 구매한 아이템은 무료로 다시 착용할 수 있어요. 얼굴·머리·의상 각 1개 착용 가능. 이 브라우저에 저장됩니다.</div></div><div id="shopGrid"></div></div></section><section id="onlinePanel"><div id="onlineHead"><b id="onlineTitle">온라인 계정</b><button id="onlineClose" type="button">닫기</button></div><div id="onlineBody"><div id="onlineContent"></div><div id="onlineMsg" role="status"></div></div></section></div>
+</style><div id="game"><header><div><small>LITTLE REX · V1.4.2</small><h1>꼬마 티라노 : 도시 대소동</h1></div><div style="text-align:right"><small>파괴 점수</small><div id="score">000000</div><div id="wallet">🪙 0 P</div><div id="stars">☆☆☆☆☆</div></div></header><div id="stage"><canvas id="world"></canvas><div id="notice">도시를 자유롭게 탐험하세요!</div><div id="camtools"><button id="camera">📷 입체 시점</button><button id="zoom">🔍 거리 변경</button><button id="restart">↻ 재시작</button></div><canvas id="map" width="100" height="100"></canvas><div id="bossHud"><div id="bossName">BOSS · 닥터 그랜턴</div><div id="bossTrack"><div id="bossFill"></div></div><div id="bossPhase"></div></div><div id="bossAlert" role="status"></div><div id="overlay"><img id="hero"><small>SPRITE SANDBOX</small><h2 id="overTitle">꼬마 티라노의 대소동!</h2><p id="overText">귀여운 외모, 엄청난 파괴력.<br>자동차를 밟고 건물을 부수며 포획팀을 따돌려요.</p><div id="rewardInfo"></div><div id="menuButtons"><button type="button" id="start">도시로 출발</button><button type="button" id="shopOpen">🛍 꾸미기 상점</button></div><div id="onlineMenu"><button id="accountOpen" type="button">👤 로그인</button><button id="rankOpen" type="button">🏆 랭킹</button><button id="adminOpen" type="button" hidden>⚙ ADMIN</button><button id="retryReward" type="button" hidden>보상 재전송</button></div><div id="accountStatus"></div><div id="bootstatus" style="font-size:11px;margin-top:9px;max-width:300px;color:#586e52">게임 엔진을 준비 중입니다. 계속 이 문구가 보이면 파일 미리보기가 아닌 웹 브라우저에서 열어 주세요.</div></div></div><div id="status">마취 수치 <div id="bar"><div id="fill"></div></div><span id="percent">0%</span></div><div id="controls"><div id="joy"><div id="stick"></div></div><div id="actions"><button id="bite">🦷 물기 / 공격</button><button id="roar">📣 포효</button><button id="dash">⚡ 돌진</button></div></div><div id="hint">PC: WASD / SPACE 공격 / R 포효 / SHIFT 돌진 / C 시점 · 화면 드래그 회전</div><section id="shop"><div id="shopHeader"><div><small>REX STYLE SHOP · V1.4.2</small><b>티라노 꾸미기</b></div><strong id="shopWallet">0 P</strong><button id="shopClose" type="button">닫기</button></div><div id="shopBody"><div><canvas id="shopPreview" width="260" height="150"></canvas><div id="shopSummary"></div><div id="shopMessage" role="status"></div><div id="shopNote">게임 종료 시 포인트 지급. 구매한 아이템은 무료로 다시 착용할 수 있어요. 얼굴·머리·의상 각 1개 착용 가능. 이 브라우저에 저장됩니다.</div></div><div id="shopGrid"></div></div></section><section id="onlinePanel"><div id="onlineHead"><b id="onlineTitle">온라인 계정</b><button id="onlineClose" type="button">닫기</button></div><div id="onlineBody"><div id="onlineContent"></div><div id="onlineMsg" role="status"></div></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 window.addEventListener('error',function(e){var n=document.getElementById('bootstatus');if(n){n.textContent='실행 오류: '+(e.message||'브라우저를 업데이트해 주세요.');n.style.display='block';}});
 </script><script>
@@ -98,25 +98,27 @@ ellipse(x,y,rr+1.6,rr+1.5,'#b88a49','#f4d89c',.8);ellipse(x,y,rr,rr,col,'#8d6a48
 for(let [x,y] of [[-19,-13],[5,-24],[31,-12]]){ellipse(x,y,2.7,2.7,'#dcb66c','#a27a41',.7);ellipse(x-.7,y-.8,1,1,'#fff0c0')}
 }c.restore()}
 function glasses(){
-let gold=e.face==='gold',rim=gold?'#a6824d':'#3b4141',edge=gold?'#f2dca1':'#929e96';
-let lens=gradient(0,-13,5,13,gold?[[0,'#a99579'],[.36,'#736353'],[1,'#3e3734']]:[[0,'#71848a'],[.4,'#46565f'],[1,'#29353b']]);
+// Mini nose glasses: independent pose landmarks, leaving the real eye visible.
+// Far/near lens centers in original sprite reference pixels.
+const miniFit=[
+[30,35,57,43],[30,35,57,43],[30,35,57,43],[29,35,56,43],
+[34,23,61,31],[28,48,54,55],[30,35,57,43],[30,36,57,44]
+];
+let [lx,ly,rx,ry]=miniFit[idx]||miniFit[0],gold=e.face==='gold';
+let rim=gold?'#a47e43':'#282f30',shine=gold?'#e9cb88':'#a1aaa0';
 c.save();
-// Short far temple is visible in perspective. The bridge rests on the snout.
-paint(`M ${fx-9} ${fy-3} L ${fx-15} ${fy-6}`,null,rim,2);
-paint(`M ${fx+9} ${fy-3} Q ${(fx+gx)/2} ${Math.min(fy,gy)-10} ${gx-15} ${gy-4}`,null,rim,2.7);
-paint(`M ${fx+10} ${fy-4} Q ${(fx+gx)/2} ${Math.min(fy,gy)-11} ${gx-15} ${gy-5}`,null,edge,.8);
-paint(`M ${gx+14} ${gy-5} Q ${gx+23} ${gy-8} ${gx+34} ${gy-9} Q ${gx+37} ${gy-9} ${gx+37} ${gy-5}`,null,rim,3.2);
-paint(`M ${gx+15} ${gy-6} Q ${gx+25} ${gy-9} ${gx+34} ${gy-9}`,null,edge,.85);
-function lensAt(x,y,sx,sy){
-c.save();c.translate(x,y);c.scale(sx,sy);
-ellipse(0,3,14.9,11,'#52463b24');
-paint('M -15 -8 Q -7 -12 1 -11 Q 11 -12 15 -8 L 13 3 Q 11 11 1 11 Q -11 11 -13 3 Z',lens,rim,2.1);
-paint('M -12 -7 Q -5 -10 6 -9 L -4 -2 Q -9 0 -11 -1 Z',gold?'#e4cca27a':'#c4d5d080',null);
-paint('M -12 -8 Q 0 -12 13 -8',null,edge,.85);
+// A short curved bridge and very discreet arms, not a line across the eye.
+paint(`M ${lx-6} ${ly-2} L ${lx-10} ${ly-4}`,null,rim,1.25);
+paint(`M ${lx+7} ${ly} Q ${(lx+rx)/2} ${ly-4} ${rx-9} ${ry-2}`,null,rim,1.9);
+paint(`M ${rx+10} ${ry-2} Q ${rx+16} ${ry-4} ${rx+20} ${ry-6}`,null,rim,1.55);
+function lensAt(x,y,scale,rot){c.save();c.translate(x,y);c.rotate(rot);c.scale(scale,scale);
+let lens=gradient(-4,-8,6,9,gold?[[0,'#776552'],[.5,'#4c4035'],[1,'#302c29']]:[[0,'#414d50'],[.48,'#242e30'],[1,'#131b1e']]);
+ellipse(0,2,9.6,8.5,'#59483822');
+paint('M -9 -3 Q -8 -9 0 -9 Q 8 -9 10 -3 Q 11 5 4 9 Q -3 12 -8 5 Q -10 2 -9 -3 Z',lens,rim,1.55);
+paint('M -6 -5 Q -3 -7 2 -7 L -2 -3 Q -5 -1 -6 -3 Z',gold?'#dbc19080':'#bdc9c063',null);
+paint('M -6 -6 Q 0 -10 6 -6',null,shine,.65);
 c.restore()}
-lensAt(fx,fy,.68,.79);lensAt(gx,gy,1,1);
-ellipse(gx+14,gy-5,1.7,1.4,edge);
-c.restore()}
+lensAt(lx,ly,.76,-.19);lensAt(rx,ry,1,.17);c.restore()}
 function sleeve(x,y,handX,handY,size,front){
 let dx=handX-x,dy=handY-y,len=Math.hypot(dx,dy)||1;c.save();c.translate(x,y);c.rotate(Math.atan2(dy,dx));c.scale(size,size);
 let cloth=gradient(0,-13,17,12,[[0,'#9da3a6'],[.28,'#697681'],[.72,'#46515b'],[1,'#303c46']]);
