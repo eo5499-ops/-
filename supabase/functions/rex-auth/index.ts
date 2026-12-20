@@ -25,10 +25,18 @@ Deno.serve(async(req)=>{
     const user=createClient(url,anon,{...opts,global:{headers:{Authorization:"Bearer "+token}}});
     const gate=await user.rpc("rex_admin_reset_authorize",{p_target:target});
     if(gate.error||gate.data!==true)return json({error:"초기화 권한이 없거나 DB 설정이 필요합니다."},403);
-    const password="Rex!"+crypto.randomUUID().replaceAll("-","");
+    const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+    const bytes=crypto.getRandomValues(new Uint8Array(12));
+    const password="Rex!"+Array.from(bytes,b=>alphabet[b%alphabet.length]).join("").slice(0,8);
+    const found=await admin.auth.admin.getUserById(target);
+    if(found.error||!found.data.user?.email)return json({error:"대상 계정의 로그인 정보를 찾을 수 없습니다."},400);
     const changed=await admin.auth.admin.updateUserById(target,{password});
-    if(changed.error)return json({error:"비밀번호 초기화 실패"},400);
-    return json({password});
+    if(changed.error)return json({error:"비밀번호 초기화 실패: "+(changed.error.code||"auth_error")},400);
+    const verifier=createClient(url,anon,opts);
+    const checked=await verifier.auth.signInWithPassword({email:found.data.user.email,password});
+    const verified=!checked.error&&checked.data.user?.id===target&&!!checked.data.session;
+    if(checked.data.session)await verifier.auth.signOut({scope:"local"});
+    return json({password,verified,warning:verified?null:"로그인 검증 실패: "+(checked.error?.code||"unknown")});
   }
   if(!["login","signup"].includes(mode)||[...nick].length<2||[...nick].length>20||/[\x00-\x1f\x7f]/.test(nick)||!pass||new TextEncoder().encode(pass).length>72)return json({error:"입력 내용을 확인하세요."},400);
   if(mode==="signup"&&(!/^[\p{L}\p{N}_-]+$/u.test(nick)||/^rex-/i.test(nick)||pass.length<8||email.length>254||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))||email.endsWith("@rex-login.example.com")))return json({error:"닉네임은 한글·영문·숫자·_- 2~20자, 비밀번호는 8자 이상입니다."},400);
