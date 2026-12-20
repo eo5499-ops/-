@@ -30,7 +30,8 @@ Deno.serve(async(req)=>{
     const password="Rex!"+Array.from(bytes,b=>alphabet[b%alphabet.length]).join("").slice(0,8);
     const found=await admin.auth.admin.getUserById(target);
     if(found.error||!found.data.user?.email)return json({error:"대상 계정의 로그인 정보를 찾을 수 없습니다."},400);
-    const changed=await admin.auth.admin.updateUserById(target,{password});
+    const internalAlias=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}@rex-login\.example\.com$/i.test(found.data.user.email);
+    const changed=await admin.auth.admin.updateUserById(target,internalAlias?{password,email_confirm:true}:{password});
     if(changed.error)return json({error:"비밀번호 초기화 실패: "+(changed.error.code||"auth_error")},400);
     const verifier=createClient(url,anon,opts);
     const checked=await verifier.auth.signInWithPassword({email:found.data.user.email,password});
