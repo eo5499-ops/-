@@ -14,6 +14,22 @@ Deno.serve(async(req)=>{
   const body=JSON.parse(raw);
   const mode=body.mode,nick=typeof body.nickname==="string"?body.nickname.trim():"",pass=typeof body.password==="string"?body.password:"";
   const email=typeof body.email==="string"?body.email.trim().toLowerCase():"";
+  if(mode==="admin_reset"){
+    const token=(req.headers.get("authorization")||"").match(/^Bearer (.+)$/i)?.[1];
+    const target=typeof body.target==="string"?body.target:"";
+    if(!token||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(target))return json({error:"Invalid request"},400);
+    const url=Deno.env.get("SUPABASE_URL")!,service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,anon=Deno.env.get("SUPABASE_ANON_KEY")!;
+    const admin=createClient(url,service,opts);
+    const caller=await admin.auth.getUser(token);
+    if(caller.error||!caller.data.user)return json({error:"로그인이 필요합니다."},401);
+    const user=createClient(url,anon,{...opts,global:{headers:{Authorization:"Bearer "+token}}});
+    const gate=await user.rpc("rex_admin_reset_authorize",{p_target:target});
+    if(gate.error||gate.data!==true)return json({error:"초기화 권한이 없거나 DB 설정이 필요합니다."},403);
+    const password="Rex!"+crypto.randomUUID().replaceAll("-","");
+    const changed=await admin.auth.admin.updateUserById(target,{password});
+    if(changed.error)return json({error:"비밀번호 초기화 실패"},400);
+    return json({password});
+  }
   if(!["login","signup"].includes(mode)||[...nick].length<2||[...nick].length>20||/[\x00-\x1f\x7f]/.test(nick)||!pass||new TextEncoder().encode(pass).length>72)return json({error:"입력 내용을 확인하세요."},400);
   if(mode==="signup"&&(!/^[\p{L}\p{N}_-]+$/u.test(nick)||/^rex-/i.test(nick)||pass.length<8||email.length>254||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))||email.endsWith("@rex-login.example.com")))return json({error:"닉네임은 한글·영문·숫자·_- 2~20자, 비밀번호는 8자 이상입니다."},400);
   const url=Deno.env.get("SUPABASE_URL")!, service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, anon=Deno.env.get("SUPABASE_ANON_KEY")!;
