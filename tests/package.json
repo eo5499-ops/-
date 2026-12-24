@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "test:forge": "node forge-server.cjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}
