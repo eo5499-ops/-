@@ -14,6 +14,8 @@ const assert = require('node:assert/strict');
  await db.exec(fs.readFileSync(require('node:path').join(__dirname,'../supabase/weapons-v116.sql'),'utf8'));
  // Migration is repeatable without replacing player inventories.
  await db.exec(fs.readFileSync(require('node:path').join(__dirname,'../supabase/weapons-v116.sql'),'utf8'));
+ await db.exec(fs.readFileSync(require('node:path').join(__dirname,'../supabase/weapons-v117.sql'),'utf8'));
+ await db.exec(fs.readFileSync(require('node:path').join(__dirname,'../supabase/weapons-v117.sql'),'utf8'));
  const a=randomUUID(),b=randomUUID(),tester=randomUUID();
  await db.query('insert into rex_private.players values ($1),($2),($3)',[a,b,tester]);
  const setUser=async id=>{await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id||'']);};
@@ -35,7 +37,7 @@ const assert = require('node:assert/strict');
  // Retry the same enhancement cannot reroll or subtract materials a second time.
  req=randomUUID();let prev=(await rpc()).state;
  let upgrade=await rpc('upgrade',{request:req,weapon:'horn',revision:prev.revision});
- assert.equal(upgrade.chance,45);assert.equal(upgrade.state.ore,prev.ore-50);assert.equal(upgrade.state.cores,prev.cores-1);
+ assert.equal(upgrade.chance,Math.round(100-6*90/49));assert.equal(upgrade.state.ore,prev.ore-50);assert.equal(upgrade.state.cores,prev.cores-1);
  replay=await rpc('upgrade',{request:req,weapon:'horn',revision:prev.revision});assert.equal(replay.success,upgrade.success);assert.deepEqual(replay.state,upgrade.state);
  await assert.rejects(()=>rpc('upgrade',{request:req,weapon:'fang',revision:prev.revision}),/different arguments/);
  // A replay returns current inventory, not an obsolete response snapshot.
@@ -53,16 +55,20 @@ const assert = require('node:assert/strict');
  await assert.rejects(()=>rpc('upgrade',{weapon:'fang',revision:claim.state.revision}),/Finish current run first/);
  await db.query('update rex_private.runs set cancelled=true where id=$1',[live]);
  // Check the actual database rates and both deterministic random branches.
- const rates=[100,95,90,80,70,60,45,30,20,10];let gotSuccess=false,gotFailure=false;
- for(let n=0;n<10;n++){
+ const rates=Array.from({length:50},(_,n)=>Math.round(100-n*90/49));let gotSuccess=false,gotFailure=false;
+ for(let n=0;n<50;n++){
   await db.query('update rex_private.forge set ore=10000,cores=100,levels=$2 where player_id=$1',[a,{fang:n}]);
   let state=(await rpc()).state,out=await rpc('upgrade',{weapon:'fang',revision:state.revision});
   assert.equal(out.chance,rates[n]);assert.equal(out.state.levels.fang,n+(out.success?1:0));assert.equal(out.state.ore,10000-(8+n*7));
   gotSuccess ||= out.success;gotFailure ||= !out.success;
  }
+ // Existing progression survives the cap migration unchanged.
+ let preserved=(await rpc()).state;await db.exec(fs.readFileSync(require('node:path').join(__dirname,'../supabase/weapons-v117.sql'),'utf8'));assert.deepEqual((await rpc()).state,preserved);
+ await db.query('update rex_private.forge set ore=1000,cores=100,levels=$2 where player_id=$1',[a,{fang:50}]);
+ let maxed=(await rpc()).state;await assert.rejects(()=>rpc('upgrade',{weapon:'fang',revision:maxed.revision}),/maxed/);assert.deepEqual((await rpc()).state,maxed);
  // Force a known failure without changing the production function.
  for(let i=0;i<20&&!gotFailure;i++){
-  await db.query('update rex_private.forge set ore=1000,cores=100,levels=$2 where player_id=$1',[a,{fang:9}]);
+  await db.query('update rex_private.forge set ore=1000,cores=100,levels=$2 where player_id=$1',[a,{fang:49}]);
   let state=(await rpc()).state,out=await rpc('upgrade',{weapon:'fang',revision:state.revision});gotFailure ||= !out.success;
  }
  assert.equal(gotSuccess,true);assert.equal(gotFailure,true);
