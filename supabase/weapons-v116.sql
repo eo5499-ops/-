@@ -1,6 +1,9 @@
 -- LITTLE REX V1.16.0: authoritative, account-scoped weapon inventory.
 -- Apply after upgrade-v17.sql and tester-v191.sql. Existing records are preserved.
 begin;
+create schema if not exists rex_forge_api;
+revoke all on schema rex_forge_api from public,anon,authenticated;
+grant usage on schema rex_forge_api to authenticated;
 
 create table if not exists rex_private.forge (
  player_id uuid primary key references rex_private.players(id) on delete cascade,
@@ -39,7 +42,7 @@ returns jsonb language sql stable set search_path='' as $$
  from rex_private.forge f where f.player_id=p_uid;
 $$;
 
-create or replace function public.rex_forge(
+create or replace function rex_forge_api.dispatch(
  p_action text default 'status', p_request uuid default null,
  p_weapon text default null, p_revision integer default null,
  p_local jsonb default null, p_run uuid default null,
@@ -85,7 +88,7 @@ begin
  end if;
 
  if p_action in ('craft','equip','upgrade','import') then
-  if exists(select 1 from rex_private.runs where player_id=u and finished_at is null and not cancelled) then
+  if p_action<>'import' and exists(select 1 from rex_private.runs where player_id=u and finished_at is null and not cancelled) then
    raise exception 'Finish current run first';
   end if;
   if p_revision is distinct from f.revision then raise exception 'FORGE_CONFLICT'; end if;
@@ -172,6 +175,19 @@ begin
  return result_json;
 end $$;
 
+-- Keep privileged mutation code out of the exposed API schema.
+create or replace function public.rex_forge(
+ p_action text default 'status', p_request uuid default null,
+ p_weapon text default null, p_revision integer default null,
+ p_local jsonb default null, p_run uuid default null,
+ p_ore integer default null, p_cores integer default null
+)
+returns jsonb language sql security invoker set search_path='' as $$
+ select rex_forge_api.dispatch(p_action,p_request,p_weapon,p_revision,p_local,p_run,p_ore,p_cores);
+$$;
+create index if not exists forge_claims_player_id_idx on rex_private.forge_claims(player_id);
+revoke all on function rex_forge_api.dispatch(text,uuid,text,integer,jsonb,uuid,integer,integer) from public,anon,authenticated;
+grant execute on function rex_forge_api.dispatch(text,uuid,text,integer,jsonb,uuid,integer,integer) to authenticated;
 revoke all on function rex_private.forge_json(uuid) from public,anon,authenticated;
 revoke all on function public.rex_forge(text,uuid,text,integer,jsonb,uuid,integer,integer) from public,anon,authenticated;
 grant execute on function public.rex_forge(text,uuid,text,integer,jsonb,uuid,integer,integer) to authenticated;
